@@ -1,0 +1,4 @@
+.withdrawal-request { border:1px solid #404650; padding:14px; border-radius:12px; margin-top:12px; }
+.withdrawal-request h2 { font-size:17px; }
+.withdrawal-request p { overflow-wrap:anywhere; margin:6px 0; }
+.withdrawal-request form { margin-top:10px; }

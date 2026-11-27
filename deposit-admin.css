@@ -1,0 +1,14 @@
+html, body { height: auto; overflow: auto; }
+.deposit-admin {
+  max-width: 550px;
+  margin: 32px auto;
+  padding: 22px;
+  background: #11151a;
+  border: 1px solid #404650;
+  border-radius: 18px;
+}
+.deposit-admin dd { margin: 4px 0 14px; overflow-wrap: anywhere; }
+.deposit-admin dt, .deposit-admin p { color: #bbc2cc; }
+.deposit-admin form { display: grid; gap: 8px; }
+.deposit-admin input { width: 100%; padding: 9px; }
+#deposit-admin-transaction { text-decoration: underline; }

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Развёртывание DepositFactory · NOVEX</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/deposit-admin.css">
+<script src="/deploy-deposit-factory.js" type="module"></script>
+</head>
+<body>
+<main class="deposit-admin">
+  <h1>Развёртывание DepositFactory</h1>
+  <p>BNB Smart Chain (56). Администратор — 0x7AEB…c212. Первый получатель USDT — 0xC895…94D.</p>
+  <dl><dt>Адрес контракта после развёртывания</dt><dd id="factory-address">—</dd></dl>
+  <button class="btn full" id="wallet" disabled>Подключить кошелёк</button>
+  <button class="btn full" id="deploy" disabled>Открыть подтверждение в кошельке</button>
+  <p id="status" role="status"></p>
+  <a id="transaction" target="_blank" rel="noopener" hidden>Посмотреть транзакцию</a>
+</main>
+</body>
+</html>

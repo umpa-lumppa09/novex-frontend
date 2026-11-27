@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Получатель депозитов · NOVEX</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/deposit-admin.css">
+<script src="/deposit-admin.js" defer></script>
+</head>
+<body>
+<main class="deposit-admin">
+  <h1>Получатель депозитов</h1>
+  <p>Новый адрес применяется к заявкам, созданным после подтверждения изменения в BNB Smart Chain.</p>
+  <dl>
+    <dt>Текущий получатель</dt><dd id="deposit-recipient">—</dd>
+    <dt>Контракт</dt><dd id="deposit-factory">—</dd>
+  </dl>
+  <form>
+    <label for="new-recipient">Новый адрес получателя</label>
+    <input id="new-recipient" type="text" required pattern="0x[0-9a-fA-F]{40}" autocomplete="off" spellcheck="false">
+    <button class="btn full" disabled>Подписать изменение</button>
+  </form>
+  <p id="deposit-admin-status" role="status"></p>
+  <a id="deposit-admin-transaction" target="_blank" rel="noopener" hidden>Посмотреть транзакцию</a>
+</main>
+</body>
+</html>

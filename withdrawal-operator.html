@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Заявки на вывод · NOVEX</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/deposit-admin.css">
+<link rel="stylesheet" href="/withdrawal-operator.css">
+<script type="module" src="/withdrawal-operator.js"></script>
+</head>
+<body>
+<main class="deposit-admin">
+  <h1>Заявки на вывод</h1>
+  <p>Проведи выплату вручную и сохрани её номер или хеш в заявке.</p>
+  <button class="btn full" id="connect">Подключить кошелёк администратора</button>
+  <button class="btn full" id="login" disabled>Подписать вход</button>
+  <p id="status" role="status"></p>
+  <div id="requests"></div>
+  <section id="node-deployments" hidden><h2>Заявки на развёртывание нод</h2><div id="node-requests"></div></section>
+</main>
+<template id="withdrawal-row">
+  <article class="withdrawal-request">
+    <h2></h2>
+    <p data-recipient></p>
+    <p data-bank></p>
+    <p data-details></p>
+    <form>
+      <label>Номер операции или хеш выплаты <input name="reference" maxlength="120" autocomplete="off"></label>
+      <button class="btn" type="submit">Отметить выплаченным</button>
+      <button class="btn" type="button" data-reject>Отклонить и вернуть баланс</button>
+    </form>
+  </article>
+</template>
+</body>
+</html>

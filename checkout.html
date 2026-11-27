@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Оплата заявки · NOVEX</title>
+<script src="/checkout.js" defer></script>
+</head>
+<body data-checkout-redirect>
+<dialog class="checkout-sheet" aria-labelledby="checkout-title">
+  <div class="checkout-handle" aria-hidden="true"></div>
+  <button class="checkout-close" aria-label="Закрыть" type="button">×</button>
+  <h1 id="checkout-title">Оплата заявки</h1>
+  <p id="checkout-reference">Номер заявки появится после создания счёта</p>
+  <div class="checkout-token">
+    <span class="checkout-token-art"><img src="/assets/token-usdt.webp" alt=""><span aria-hidden="true">❖</span></span>
+    <div><strong>USDT</strong><small>BEP-20 (BNB Smart Chain)</small></div>
+    <time id="checkout-clock" aria-label="Оставшееся время для оплаты" hidden></time>
+  </div>
+  <p id="checkout-status" role="status">Загружаем счёт…</p>
+  <div class="checkout-details" hidden>
+    <img id="checkout-qr" alt="QR-код адреса оплаты" hidden>
+    <div class="checkout-field">
+      <span>Точная сумма отправки в USDT</span>
+      <div class="checkout-value"><div><strong id="checkout-amount"></strong> <span class="checkout-unit">USDT</span></div><button type="button" data-copy-invoice="amount" aria-label="Скопировать сумму"><span class="nx-icon nx-copy" aria-hidden="true"></span></button></div>
+    </div>
+    <div class="checkout-field">
+      <span>Адрес USDT BEP-20</span>
+      <div class="checkout-value"><code id="checkout-address"></code><button type="button" data-copy-invoice="address" aria-label="Скопировать адрес"><span class="nx-icon nx-copy" aria-hidden="true"></span></button></div>
+    </div>
+  </div>
+  <div id="checkout-progress" hidden><progress aria-label="Прогресс пополнения" max="3" value="2"></progress><a class="checkout-primary" hidden rel="noopener" target="_blank">Посмотреть транзакцию</a></div>
+  <p id="checkout-feedback" role="status"></p>
+  <a class="checkout-help" href="/screens/14.html">Оплачиваешь впервые? — Получи помощь.</a>
+  <aside class="checkout-reminder" hidden>
+    <div><strong>Если вы совершили оплату:</strong><span>Дождитесь подтверждения перевода.</span><b><span aria-hidden="true">⚠</span> Важно</b></div>
+    <div><strong>Если нужно закрыть окно:</strong><span>Сохраните ссылку на заявку, чтобы проверить статус позже.</span></div>
+  </aside>
+  <a class="checkout-change checkout-primary" href="/screens/15.html">Изменить сумму пополнения</a>
+</dialog>
+</body>
+</html>
