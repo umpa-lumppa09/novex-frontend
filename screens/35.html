@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="description" content="NOVEX — интерфейс AI-нод и DeFi">
+<meta name="theme-color" content="#050506">
+<title>Профиль · аккаунт | NOVEX</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/icons.css">
+  <link rel="stylesheet" href="/menu.css">
+  <script src="/menu.js" defer></script>
+<script src="/wallet.js" defer></script>
+<script src="/app.js" defer>
+</script>
+<link rel="stylesheet" href="/home-scene.css">
+<link rel="stylesheet" href="/account-defi.css">
+<link rel="stylesheet" href="/funds.css">
+<script src="/funds.js" defer></script>
+<script src="/profile.js?v=reward-history" defer></script>
+<link rel="stylesheet" href="/checkout.css">
+<script src="/checkout.js" defer></script>
+</head>
+<body data-screen="35"><div class="app">
+<header class="top"><div class="menu-top-leading"><button type="button" class="menu-toggle header-menu-button" aria-label="Открыть меню" aria-controls="novex-menu" aria-haspopup="dialog"><span class="header-menu-icon" aria-hidden="true"></span></button><a class="brand header-brand" href="/screens/22.html"><img class="header-mark" src="/assets/novex-header-mark.webp" alt="" width="156" height="160"><span>NOVEX</span></a></div><a href="/screens/34.html" class="wallet"><span class="nx-icon nx-profile" aria-hidden="true"></span><span data-wallet-label>Войти</span></a>
+</header>
+<main class="content profile-overview">
+<section class="profile-welcome" aria-label="Аккаунт и баланс">
+  <div class="profile-welcome-head">
+    <div class="profile-portrait"><img src="/assets/novex-profile-avatar.webp" data-profile-avatar alt=""></div>
+    <div><p>Добро пожаловать!</p><h1 data-profile-name>Пользователь NOVEX</h1></div>
+    <button class="profile-edit" type="button" aria-label="Редактировать профиль" data-profile-edit><span class="nx-icon nx-edit" aria-hidden="true"></span></button>
+  </div>
+  <div class="profile-overview-balance">
+    <p>Общий баланс</p>
+    <div><strong data-profile-balance>—</strong><button type="button" data-profile-visibility aria-label="Скрыть баланс" aria-pressed="false"><span class="nx-icon nx-eye" aria-hidden="true"></span></button></div>
+    <p class="profile-balance-caption" data-profile-balance-details>—</p>
+  </div>
+</section>
+<nav class="profile-quick-actions" aria-label="Быстрые действия">
+  <a href="/screens/15.html" data-profile-funds><span class="nx-icon nx-add" aria-hidden="true"></span>Пополнить</a>
+  <a href="/screens/03.html" data-profile-funds><span class="nx-icon nx-withdraw" aria-hidden="true"></span>Вывести</a>
+  <a href="/screens/23.html"><span class="nx-icon nx-cube" aria-hidden="true"></span>Мои ноды</a>
+  <a href="/screens/30.html"><span class="nx-icon nx-swap" aria-hidden="true"></span>Обмен</a>
+</nav>
+<section class="home-node-carousel" aria-labelledby="home-nodes-title">
+  <header><h2 id="home-nodes-title">Популярные ноды</h2><a href="/screens/06.html">Все ноды <span aria-hidden="true">→</span></a></header>
+  <div class="home-node-track" id="home-node-track" tabindex="0" aria-label="Популярные ноды">
+    <div class="home-node-pair">
+      <article class="home-node-card">
+      <div class="home-node-card-head">
+        <img src="/assets/ai-node-basic.webp" alt="" width="48" height="48">
+        <div><h3>AI НОДА · Basic</h3><span class="home-node-tag profile-popular-tag">Популярная</span></div>
+      </div>
+
+      <div class="home-node-specs">4 TFLOPS<br>4 GB RAM<br>200 GB SSD</div>
+      <a class="home-node-detail" href="/screens/24.html?node=free" aria-label="Подробнее о AI НОДА · Basic"></a>
+    </article>
+      <article class="home-node-card">
+        <div class="home-node-card-head"><img src="/assets/relay-1-spark.webp" alt="" width="48" height="48"><div><h3>Relay Node S1</h3><span class="home-node-tag profile-popular-tag">Популярная</span></div></div>
+        <div class="home-node-specs">4 vCPU<br>8 GB<br>10 ТБ/мес</div>
+        <a class="home-node-detail" href="/screens/06.html#relay-node-s1" aria-label="Подробнее о Relay Node S1"></a>
+      </article>
+    </div>
+    <div class="home-node-pair">
+      <article class="home-node-card">
+        <div class="home-node-card-head"><img src="/assets/relay-3-spark.webp" alt="" width="48" height="48"><div><h3>Relay Node S3</h3><span class="home-node-tag profile-popular-tag">Популярная</span></div></div>
+        <div class="home-node-specs">16 vCPU<br>32 GB<br>50 ТБ/мес</div>
+        <a class="home-node-detail" href="/screens/06.html#relay-node-s3" aria-label="Подробнее о Relay Node S3"></a>
+      </article>
+      <article class="home-node-card">
+        <div class="home-node-card-head"><img src="/assets/compute-2-spark.webp" alt="" width="48" height="48"><div><h3>Compute Node C2</h3><span class="home-node-tag profile-popular-tag">Популярная</span></div></div>
+        <div class="home-node-specs">24 vCPU<br>64 GB<br>50 ТБ/мес</div>
+        <a class="home-node-detail" href="/screens/17.html#compute-node-c2" aria-label="Подробнее о Compute Node C2"></a>
+      </article>
+    </div>
+  </div>
+  <div class="home-node-dots" aria-label="Страницы карусели">
+    <button type="button" aria-controls="home-node-track" aria-label="Первые две ноды" aria-current="true"></button>
+    <button type="button" aria-controls="home-node-track" aria-label="Следующие две ноды"></button>
+  </div>
+</section>
+<section class="profile-transactions" aria-labelledby="profile-transactions-title">
+  <header><h2 id="profile-transactions-title">История транзакций</h2><a href="/screens/36.html">Все операции <span aria-hidden="true">→</span></a></header>
+  <ul class="profile-transaction-list" hidden></ul>
+  <div class="profile-history-empty" hidden>
+    <span class="profile-history-empty-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M7 2.5h7l5 5V20a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V4a1.5 1.5 0 0 1 2-1.5Z"/><path d="M14 2.5V8h5M9 12.5h6M9 16.5h6"/></svg>
+    </span>
+    <strong>История пуста</strong>
+    <p>Здесь будут отображаться<br>ваши транзакции</p>
+  </div>
+</section>
+</main>
+<div class="profile-overview-bottom">
+  <a href="/screens/14.html" class="btn"><span class="nx-icon nx-info" aria-hidden="true"></span>Помощь</a>
+  <a href="/screens/34.html" class="btn danger profile-logout"><span class="nx-icon nx-logout" aria-hidden="true"></span>Выйти из аккаунта</a>
+</div>
+</div>
+<dialog class="profile-funds-dialog" id="profile-funds-dialog" aria-label="Операция с балансом"></dialog>
+<dialog class="profile-edit-dialog" id="profile-edit-dialog" aria-labelledby="profile-edit-title">
+  <form>
+    <header class="profile-edit-heading">
+      <h2 id="profile-edit-title">Редактировать профиль</h2>
+      <button class="btn profile-edit-close" type="button" data-edit-cancel autofocus aria-label="Закрыть">
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m3 3 14 14M17 3 3 17"/></svg>
+      </button>
+    </header>
+    <div class="profile-edit-wave" aria-hidden="true"></div>
+    <label for="profile-nickname">Никнейм</label>
+    <input id="profile-nickname" class="field" name="nickname" type="text" maxlength="32" required>
+    <label id="profile-avatar-label" for="profile-avatar">Аватар</label>
+    <div class="profile-edit-upload">
+      <span class="nx-icon nx-withdraw" aria-hidden="true"></span>
+      <strong id="profile-avatar-action">Выбрать файл</strong>
+      <span data-profile-file-name>Файл не выбран</span>
+      <input id="profile-avatar" name="avatar" type="file" accept="image/*" aria-labelledby="profile-avatar-label profile-avatar-action">
+    </div>
+    <p role="status" data-profile-edit-status></p>
+    <button class="btn primary full profile-edit-save" type="submit">Сохранить</button>
+  </form>
+</dialog>
+<dialog id="notice"><h2></h2><p></p>
+<form method="dialog"><button class="btn full">Закрыть</button>
+</form>
+</dialog>
+
+<dialog class="side-menu" id="novex-menu" aria-label="Меню NOVEX">
+  <div class="menu-content">
+    <header class="menu-header" tabindex="-1" autofocus>
+      <a class="brand" href="/screens/22.html"><img class="header-mark" src="/assets/novex-header-mark.webp" alt="" width="156" height="160"> NOVEX</a>
+      <form method="dialog"><button type="submit" class="menu-close" aria-label="Закрыть меню"></button></form>
+    </header>
+    <section class="menu-balance" aria-label="Баланс кошелька">
+      <div class="menu-balance-label"><span class="menu-sparkle" aria-hidden="true"></span><span>Ваш баланс</span><button type="button" class="menu-eye" aria-label="Скрыть баланс" aria-pressed="false"><span class="nx-icon nx-eye" aria-hidden="true"></span></button></div>
+      <strong class="menu-amount">—</strong>
+      <a class="menu-wallet menu-wallet-connect" href="/screens/15.html" data-menu-deposit data-profile-funds><span class="nx-icon nx-deposit" aria-hidden="true"></span><span>Пополнить баланс</span></a>
+    </section>
+    <nav aria-label="Основное меню">
+      <div class="menu-label">Платформа</div>
+        <a class="menu-item" href="/screens/22.html"><span class="menu-home-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Главная</span></a>
+        <a class="menu-item" href="/screens/06.html"><span class="nx-icon nx-cube" aria-hidden="true"></span><span>Ноды</span></a>
+        <a class="menu-item" href="/screens/30.html"><span class="nx-icon nx-defi" aria-hidden="true"></span><span>DeFi</span></a>
+        <a class="menu-item" href="/screens/35.html" aria-current="page"><span class="nx-icon nx-profile" aria-hidden="true"></span><span>Профиль</span></a>
+      <div class="menu-label menu-system-label">Система</div>
+      <a class="menu-item" href="/screens/14.html"><span class="nx-icon nx-support" aria-hidden="true"></span><span>Поддержка</span><i class="menu-arrow" aria-hidden="true"></i></a>
+    </nav>
+  </div>
+</dialog>
+</body>
+</html>

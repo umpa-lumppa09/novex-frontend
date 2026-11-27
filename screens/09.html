@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="description" content="NOVEX — интерфейс AI-нод и DeFi">
+<meta name="theme-color" content="#050506">
+<title>Проверка параметров | NOVEX</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/icons.css">
+  <link rel="stylesheet" href="/menu.css">
+  <script src="/menu.js" defer></script>
+<script src="/app.js" defer>
+</script>
+<link rel="stylesheet" href="/nodes.css">
+<link rel="stylesheet" href="/deployment.css">
+<link rel="stylesheet" href="/funds.css">
+<script src="/funds.js" defer></script>
+<script src="/deployment.js?v=atomic-launch" defer></script>
+<script src="/wallet.js" defer></script></head>
+<body data-screen="9"><div class="app">
+<header class="top"><div class="menu-top-leading"><button type="button" class="menu-toggle header-menu-button" aria-label="Открыть меню" aria-controls="novex-menu" aria-haspopup="dialog"><span class="header-menu-icon" aria-hidden="true"></span></button><img class="header-mark" src="/assets/novex-header-mark.webp" alt="" width="156" height="160"><a href="/screens/07.html" class="back">← Назад</a></div><a href="/screens/34.html" class="wallet"><span class="nx-icon nx-profile" aria-hidden="true"></span><span data-wallet-label>Войти</span></a>
+</header>
+<main class="content deploy-screen" hidden data-stage="4">
+<div class="deploy-heading deploy-heading-wide"><small>4/5</small><h1>Проверка перед активацией</h1><p>На следующем шаге сервер проверит баланс и спишет стоимость тарифа.</p></div><div class="deploy-columns"><ol class="deploy-rail"><li class="complete"><i aria-hidden="true"></i></li><li class="complete"><i aria-hidden="true"></i></li><li class="complete"><i aria-hidden="true"></i></li><li class="current"><i aria-hidden="true"></i></li><li class="pending"><i aria-hidden="true"></i></li></ol><div class="deploy-panel deploy-task-panel"><div class="deploy-task " data-check><span class="nx-icon nx-globe" aria-hidden="true"></span><div><strong>Выбранная модель</strong><p>Параметры модели загружены</p></div><span class="deploy-check" aria-hidden="true">✓</span></div><div class="deploy-task " data-check><span class="nx-icon nx-shield" aria-hidden="true"></span><div><strong>Период тарифа</strong><p>Период определён</p></div><span class="deploy-check" aria-hidden="true">✓</span></div><div class="deploy-task " data-check><span class="nx-icon nx-storage" aria-hidden="true"></span><div><strong>Условия начислений</strong><p>Ставка определена</p></div><span class="deploy-check" aria-hidden="true">✓</span></div><div class="deploy-task " data-check><span class="nx-icon nx-cube" aria-hidden="true"></span><div><strong>Проверка оплаты</strong><p>Баланс проверяется перед списанием</p></div><span class="deploy-check" aria-hidden="true">✓</span></div><div class="deploy-task " data-check><span class="nx-icon nx-bars" aria-hidden="true"></span><div><strong>Финальная проверка</strong><p>Почти готово…</p></div><span class="deploy-check" aria-hidden="true">✓</span></div></div></div><div class="deploy-log-head"><h3>Терминал</h3><small>В реальном времени <i></i></small></div><ol class="deploy-log"><li data-log hidden><span>›</span> Устанавливаем соединение с сервером…</li><li data-log hidden><span>›</span> Соединение установлено</li><li data-log hidden><span>›</span> Проверяем доступность портов…</li><li data-log hidden><span>›</span> Все порты открыты</li><li data-log hidden><span>›</span> Синхронизация с блокчейном…</li><li data-log hidden><span>›</span> Загружены последние блоки</li><li data-log hidden><span>›</span> Запуск сервисов ноды…</li><li data-log hidden><span>›</span> Все сервисы работают</li><li data-log hidden><span>›</span> Финальная проверка конфигурации…</li></ol><aside class="deploy-panel deploy-note"><span class="nx-icon nx-info" aria-hidden="true"></span><div><strong>Процесс почти завершён</strong><p>Заканчиваем подготовку тарифа NOVEX.</p></div></aside>
+</main>
+</div>
+<dialog id="notice"><h2></h2><p></p>
+<form method="dialog"><button class="btn full">Закрыть</button>
+</form>
+</dialog>
+
+<dialog class="side-menu" id="novex-menu" aria-label="Меню NOVEX">
+  <div class="menu-content">
+    <header class="menu-header" tabindex="-1" autofocus>
+      <a class="brand" href="/screens/02.html"><img class="header-mark" src="/assets/novex-header-mark.webp" alt="" width="156" height="160"> NOVEX</a>
+      <form method="dialog"><button type="submit" class="menu-close" aria-label="Закрыть меню"></button></form>
+    </header>
+    <section class="menu-balance" aria-label="Баланс кошелька">
+      <div class="menu-balance-label"><span class="menu-sparkle" aria-hidden="true"></span><span>Ваш баланс</span><button type="button" class="menu-eye" aria-label="Скрыть баланс" aria-pressed="false"><span class="nx-icon nx-eye" aria-hidden="true"></span></button></div>
+      <strong class="menu-amount">—</strong>
+      <a class="menu-wallet menu-wallet-connect" href="/screens/15.html" data-menu-deposit><span class="nx-icon nx-deposit" aria-hidden="true"></span><span>Пополнить баланс</span></a>
+    </section>
+    <nav aria-label="Основное меню">
+      <div class="menu-label">Платформа</div>
+        <a class="menu-item" href="/screens/02.html"><span class="menu-home-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Главная</span></a>
+        <a class="menu-item" href="/screens/06.html" aria-current="page"><span class="nx-icon nx-cube" aria-hidden="true"></span><span>Ноды</span></a>
+        <a class="menu-item" href="/screens/30.html"><span class="nx-icon nx-defi" aria-hidden="true"></span><span>DeFi</span></a>
+        <a class="menu-item" href="/screens/35.html"><span class="nx-icon nx-profile" aria-hidden="true"></span><span>Профиль</span></a>
+      <div class="menu-label menu-system-label">Система</div>
+      <a class="menu-item" href="/screens/14.html"><span class="nx-icon nx-support" aria-hidden="true"></span><span>Поддержка</span><i class="menu-arrow" aria-hidden="true"></i></a>
+    </nav>
+  </div>
+</dialog>
+</body>
+</html>

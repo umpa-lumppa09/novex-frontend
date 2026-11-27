@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="NOVEX — интерфейс AI-нод и DeFi">
+<meta name="theme-color" content="#050506">
+<title>Вход в NOVEX</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/icons.css">
+  <link rel="stylesheet" href="/menu.css">
+  <script src="/menu.js" defer></script>
+<script src="/wallet.js" defer></script>
+<script src="/app.js" defer>
+</script>
+<link rel="stylesheet" href="/account-defi.css">
+<link rel="stylesheet" href="/auth.css">
+<script src="/auth.js" defer></script>
+</head>
+<body data-screen="34"><div class="app">
+<header class="top"><div class="menu-top-leading"><button type="button" class="menu-toggle header-menu-button" aria-label="Открыть меню" aria-controls="novex-menu" aria-haspopup="dialog"><span class="header-menu-icon" aria-hidden="true"></span></button><a class="brand header-brand" href="/"><img class="header-mark" src="/assets/novex-header-mark.webp" alt="" width="156" height="160"><span>NOVEX</span></a></div><a href="/screens/34.html" class="wallet"><span class="nx-icon nx-profile" aria-hidden="true"></span><span data-wallet-label>Войти</span></a>
+</header>
+<main class="auth" data-auth>
+  <img class="auth-wave" src="/assets/auth-wave.webp" alt="" width="1440" height="480">
+  <div class="auth-body">
+    <h1 data-auth-title>Вход в NOVEX</h1>
+    <p class="auth-intro" data-auth-intro>Создайте аккаунт или войдите, чтобы управлять нодами, балансом и получать награды.</p>
+
+    <nav class="auth-switch" aria-label="Вход и регистрация">
+      <a href="/screens/34.html" data-auth-mode="login" aria-current="page">Войти</a>
+      <a href="?mode=register" data-auth-mode="register">Регистрация</a>
+    </nav>
+
+    <form class="auth-form" method="post" data-auth-form>
+      <div class="auth-field">
+        <svg class="auth-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+        <input type="email" name="email" aria-label="Электронная почта" placeholder="Электронная почта" autocomplete="email" maxlength="254" required>
+      </div>
+      <div class="auth-field">
+        <span class="nx-icon nx-lock" aria-hidden="true"></span>
+        <input type="password" name="password" aria-label="Пароль" placeholder="Пароль" autocomplete="current-password" maxlength="256" required>
+        <button type="button" class="auth-password" data-auth-password aria-label="Показать пароль" aria-pressed="false"><span class="nx-icon nx-eye" aria-hidden="true"></span></button>
+      </div>
+      <div class="auth-field" data-auth-register hidden>
+        <span class="nx-icon nx-lock" aria-hidden="true"></span>
+        <input type="password" name="confirmation" aria-label="Повторите пароль" placeholder="Повторите пароль" autocomplete="new-password" maxlength="256" disabled>
+        <button type="button" class="auth-password" data-auth-password aria-label="Показать повтор пароля" aria-pressed="false"><span class="nx-icon nx-eye" aria-hidden="true"></span></button>
+      </div>
+      <div class="auth-consent" data-auth-register hidden>
+        <input id="auth-consent" type="checkbox" name="consent" disabled>
+        <div><label for="auth-consent">Я принимаю</label> <button type="button" class="auth-link" data-auth-message="Пользовательское соглашение пока не опубликовано.">Пользовательское соглашение</button> и <button type="button" class="auth-link" data-auth-message="Политика конфиденциальности пока не опубликована.">Политику конфиденциальности</button></div>
+      </div>
+      <button class="auth-submit" type="submit" data-auth-submit>Войти в аккаунт</button>
+    </form>
+
+    <div data-auth-vk>
+    <p class="auth-divider" data-auth-divider>или войдите с помощью</p>
+    <button class="auth-vk" type="button">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#fff"/><path fill="currentColor" d="M12.8 17.2c-5.1 0-8-3.5-8.1-9.4h2.6c.1 4.3 2 6.1 3.6 6.5V7.8h2.5v3.7c1.5-.2 3.1-1.9 3.6-3.7h2.5a7 7 0 0 1-3.3 4.6 7.2 7.2 0 0 1 3.9 4.8h-2.7c-.6-1.8-2.1-3.1-4-3.3v3.3z"/></svg>
+      Войти с VK ID
+    </button>
+    </div>
+  </div>
+</main>
+</div>
+<dialog id="notice"><h2></h2><p></p>
+<form method="dialog"><button class="btn full">Закрыть</button>
+</form>
+</dialog>
+
+<dialog class="side-menu" id="novex-menu" aria-label="Меню NOVEX">
+  <div class="menu-content">
+    <header class="menu-header" tabindex="-1" autofocus>
+      <a class="brand" href="/"><img class="header-mark" src="/assets/novex-header-mark.webp" alt="" width="156" height="160"> NOVEX</a>
+      <form method="dialog"><button type="submit" class="menu-close" aria-label="Закрыть меню"></button></form>
+    </header>
+    <section class="menu-balance" aria-label="Баланс кошелька">
+      <div class="menu-balance-label"><span class="menu-sparkle" aria-hidden="true"></span><span>Ваш баланс</span><button type="button" class="menu-eye" aria-label="Скрыть баланс" aria-pressed="false"><span class="nx-icon nx-eye" aria-hidden="true"></span></button></div>
+      <strong class="menu-amount">—</strong>
+      <a class="menu-wallet menu-wallet-connect" href="/screens/15.html" data-menu-deposit><span class="nx-icon nx-deposit" aria-hidden="true"></span><span>Пополнить баланс</span></a>
+    </section>
+    <nav aria-label="Основное меню">
+      <div class="menu-label">Платформа</div>
+        <a class="menu-item" href="/"><span class="menu-home-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Главная</span></a>
+        <a class="menu-item" href="/screens/06.html"><span class="nx-icon nx-cube" aria-hidden="true"></span><span>Ноды</span></a>
+        <a class="menu-item" href="/screens/30.html"><span class="nx-icon nx-defi" aria-hidden="true"></span><span>DeFi</span></a>
+        <a class="menu-item" href="/screens/34.html" aria-current="page"><span class="nx-icon nx-profile" aria-hidden="true"></span><span>Профиль</span></a>
+      <div class="menu-label menu-system-label">Система</div>
+      <a class="menu-item" href="/screens/14.html"><span class="nx-icon nx-support" aria-hidden="true"></span><span>Поддержка</span><i class="menu-arrow" aria-hidden="true"></i></a>
+    </nav>
+  </div>
+</dialog>
+</body>
+</html>

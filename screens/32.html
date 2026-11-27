@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="description" content="NOVEX — интерфейс AI-нод и DeFi">
+<meta name="theme-color" content="#050506">
+<title>Выбрать токен получения | NOVEX</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/icons.css">
+  <link rel="stylesheet" href="/menu.css">
+  <script src="/menu.js" defer></script>
+<script src="/app.js" defer>
+</script>
+<link rel="stylesheet" href="/account-defi.css">
+<script src="/wallet.js" defer></script></head>
+<body data-screen="32"><div class="app">
+<header class="top" inert><div class="menu-top-leading"><button type="button" class="menu-toggle header-menu-button" aria-label="Открыть меню" aria-controls="novex-menu" aria-haspopup="dialog"><span class="header-menu-icon" aria-hidden="true"></span></button><a class="brand header-brand" href="/screens/22.html"><img class="header-mark" src="/assets/novex-header-mark.webp" alt="" width="156" height="160"><span>NOVEX</span></a></div><a href="/screens/34.html" class="wallet"><span class="nx-icon nx-profile" aria-hidden="true"></span><span data-wallet-label>Войти</span></a>
+</header>
+<main class="content defi-content" inert><div class="heading dashboard-hero defi-hero"><div><h1>DeFi</h1><p>Обменивай криптовалюту быстро и безопасно. Лучшие курсы и низкие комиссии.</p></div><img class="art" src="/assets/defi-hero.png" alt=""></div><div class="tabs defi-tabs"><button type="button" class="tab active" data-view="exchange" aria-controls="exchange" aria-pressed="true">Обмен</button><button type="button" class="tab" data-view="history" aria-controls="history" aria-pressed="false">История</button></div><div id="exchange">
+<section class="panel defi-exchange-card" aria-label="Параметры обмена"><div class="defi-amount"><div class="row "><span>Отдаю</span><small>Баланс: — USDT <button type="button" class="tab" data-max>MAX</button></small></div><div class="row "><a href="/screens/31.html" class="btn"><span class="coin ">₮</span><span>USDT<small>BSC (BEP20)</small></span><span class="defi-token-chevron" aria-hidden="true"></span></a><div class="defi-value"><input class="swap-value" aria-label="Отдаю USDT" type="number" min="0.000000000000000001" max="482.35" step="any" value="0" data-swap-input><small data-fiat="from">≈ 100.00 $</small></div></div>
+</div><div class="defi-separator"><a class="swap defi-swap" href="/screens/30.html" data-swap-reverse aria-label="Поменять токены местами"><span class="nx-icon nx-swap" aria-hidden="true"></span></a></div>
+<div class="defi-amount"><div class="row "><span>Получаю</span><small data-swap-rate>1 USDT ≈ 0.006123 SOL</small></div><div class="row "><a href="/screens/32.html" class="btn"><span class="coin sol">≋</span><span>SOL<small>Solana</small></span><span class="defi-token-chevron" aria-hidden="true"></span></a><div class="defi-value"><output class="swap-value" data-swap-output>0.6123</output><small data-fiat="to">≈ 100.00 $</small></div></div>
+</div></section><a aria-disabled="true" class="btn full accent">Обменять</a>
+<section class="panel defi-summary"><div class="row line"><span class="muted nx-label"><span class="nx-icon nx-discount" aria-hidden="true"></span>Комиссия</span><b>≈ 0.3 USDT (0.3%)</b></div><div class="row line"><span class="muted nx-label"><span class="nx-icon nx-withdraw" aria-hidden="true"></span>Минимум к получению</span><b>0.6056 SOL</b></div><div class="row line"><span class="muted nx-label"><span class="nx-icon nx-clock" aria-hidden="true"></span>Время обмена</span><b>~ 1–3 минуты</b></div><div class="row line"><span class="muted nx-label"><span class="nx-icon nx-network" aria-hidden="true"></span>Маршрут</span><b>USDT › SOL</b></div>
+</section></div>
+<section id="history" class="defi-history" hidden></section>
+</main>
+<div class="overlay defi-picker-overlay">
+<section class="sheet defi-sheet defi-picker" role="dialog" aria-modal="true" aria-label="Выберите токен для получения"><div class="handle"></div><div class="row "><h2>Выберите токен для получения</h2><a href="/screens/30.html" class="close" aria-label="Закрыть">×</a></div><input class="field" type="search" placeholder="Поиск токена или сети…" aria-label="Поиск токена" data-token-search><ul class="list"><li data-token><a href="/screens/30.html" class="row"><span class="coin usdt">₮</span><div class="grow"><b>USDT</b><small>BSC (BEP20)</small></div><b>—</b></a></li><li data-token><a href="/screens/30.html" class="row"><span class="coin eth">♦</span><div class="grow"><b>ETH</b><small>ERC20</small></div><b>—</b></a></li><li data-token><a href="/screens/30.html" class="row"><span class="coin sol">≋</span><div class="grow"><b>SOL</b><small>SOL</small></div><b>—</b></a></li></ul>
+</section></div>
+
+</div>
+<dialog id="notice"><h2></h2><p></p>
+<form method="dialog"><button class="btn full">Закрыть</button>
+</form>
+</dialog>
+
+<dialog class="side-menu" id="novex-menu" aria-label="Меню NOVEX">
+  <div class="menu-content">
+    <header class="menu-header" tabindex="-1" autofocus>
+      <a class="brand" href="/screens/22.html"><img class="header-mark" src="/assets/novex-header-mark.webp" alt="" width="156" height="160"> NOVEX</a>
+      <form method="dialog"><button type="submit" class="menu-close" aria-label="Закрыть меню"></button></form>
+    </header>
+    <section class="menu-balance" aria-label="Баланс кошелька">
+      <div class="menu-balance-label"><span class="menu-sparkle" aria-hidden="true"></span><span>Ваш баланс</span><button type="button" class="menu-eye" aria-label="Скрыть баланс" aria-pressed="false"><span class="nx-icon nx-eye" aria-hidden="true"></span></button></div>
+      <strong class="menu-amount">—</strong>
+      <a class="menu-wallet menu-wallet-connect" href="/screens/15.html" data-menu-deposit><span class="nx-icon nx-deposit" aria-hidden="true"></span><span>Пополнить баланс</span></a>
+    </section>
+    <nav aria-label="Основное меню">
+      <div class="menu-label">Платформа</div>
+        <a class="menu-item" href="/screens/22.html"><span class="menu-home-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Главная</span></a>
+        <a class="menu-item" href="/screens/06.html"><span class="nx-icon nx-cube" aria-hidden="true"></span><span>Ноды</span></a>
+        <a class="menu-item" href="/screens/30.html" aria-current="page"><span class="nx-icon nx-defi" aria-hidden="true"></span><span>DeFi</span></a>
+        <a class="menu-item" href="/screens/35.html"><span class="nx-icon nx-profile" aria-hidden="true"></span><span>Профиль</span></a>
+      <div class="menu-label menu-system-label">Система</div>
+      <a class="menu-item" href="/screens/14.html"><span class="nx-icon nx-support" aria-hidden="true"></span><span>Поддержка</span><i class="menu-arrow" aria-hidden="true"></i></a>
+    </nav>
+  </div>
+</dialog>
+</body>
+</html>

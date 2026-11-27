@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="description" content="NOVEX — интерфейс AI-нод и DeFi">
+<meta name="theme-color" content="#050506">
+<title>Уведомления | NOVEX</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/icons.css">
+  <link rel="stylesheet" href="/menu.css">
+  <script src="/menu.js" defer></script>
+<script src="/app.js" defer>
+</script>
+<link rel="stylesheet" href="/account-defi.css">
+<script src="/wallet.js" defer></script></head>
+<body data-screen="38"><div class="app">
+<header class="top"><div class="menu-top-leading"><button type="button" class="menu-toggle header-menu-button" aria-label="Открыть меню" aria-controls="novex-menu" aria-haspopup="dialog"><span class="header-menu-icon" aria-hidden="true"></span></button><a class="brand header-brand" href="/screens/22.html"><img class="header-mark" src="/assets/novex-header-mark.webp" alt="" width="156" height="160"><span>NOVEX</span></a></div><a href="/screens/34.html" class="wallet"><span class="nx-icon nx-profile" aria-hidden="true"></span><span data-wallet-label>Войти</span></a>
+</header>
+<main class="content profile-content profile-dashboard profile-subpage">
+<header class="profile-subheading"><a class="back" href="/screens/35.html">← Назад</a><h1>Уведомления</h1><p>Выберите, какие уведомления вы хотите получать.</p></header>
+<section class="profile-subpanel"><h2>Категории</h2><form class="profile-sublist">
+<label><span>Статус транзакций</span><input type="checkbox" data-profile-setting="transactions" checked></label>
+<label><span>Новости NOVEX</span><input type="checkbox" data-profile-setting="news" checked></label>
+<label><span>Акции</span><input type="checkbox" data-profile-setting="offers"></label>
+</form><p>Предпочтения сохраняются в этом браузере.</p></section>
+</main>
+</div>
+<dialog id="notice"><h2></h2><p></p>
+<form method="dialog"><button class="btn full">Закрыть</button>
+</form>
+</dialog>
+
+<dialog class="side-menu" id="novex-menu" aria-label="Меню NOVEX">
+  <div class="menu-content">
+    <header class="menu-header" tabindex="-1" autofocus>
+      <a class="brand" href="/screens/22.html"><img class="header-mark" src="/assets/novex-header-mark.webp" alt="" width="156" height="160"> NOVEX</a>
+      <form method="dialog"><button type="submit" class="menu-close" aria-label="Закрыть меню"></button></form>
+    </header>
+    <section class="menu-balance" aria-label="Баланс кошелька">
+      <div class="menu-balance-label"><span class="menu-sparkle" aria-hidden="true"></span><span>Ваш баланс</span><button type="button" class="menu-eye" aria-label="Скрыть баланс" aria-pressed="false"><span class="nx-icon nx-eye" aria-hidden="true"></span></button></div>
+      <strong class="menu-amount">—</strong>
+      <a class="menu-wallet menu-wallet-connect" href="/screens/15.html" data-menu-deposit><span class="nx-icon nx-deposit" aria-hidden="true"></span><span>Пополнить баланс</span></a>
+    </section>
+    <nav aria-label="Основное меню">
+      <div class="menu-label">Платформа</div>
+        <a class="menu-item" href="/screens/22.html"><span class="menu-home-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Главная</span></a>
+        <a class="menu-item" href="/screens/06.html"><span class="nx-icon nx-cube" aria-hidden="true"></span><span>Ноды</span></a>
+        <a class="menu-item" href="/screens/30.html"><span class="nx-icon nx-defi" aria-hidden="true"></span><span>DeFi</span></a>
+        <a class="menu-item" href="/screens/35.html" aria-current="page"><span class="nx-icon nx-profile" aria-hidden="true"></span><span>Профиль</span></a>
+      <div class="menu-label menu-system-label">Система</div>
+      <a class="menu-item" href="/screens/14.html"><span class="nx-icon nx-support" aria-hidden="true"></span><span>Поддержка</span><i class="menu-arrow" aria-hidden="true"></i></a>
+    </nav>
+  </div>
+</dialog>
+</body>
+</html>
