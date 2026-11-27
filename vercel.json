@@ -1,1 +1,13 @@
-{"framework":null}
+{
+  "framework": null,
+  "rewrites": [
+    {
+      "source": "/payments-api/:path*",
+      "destination": "https://novex-backend-production-69b2321d.up.railway.app//:path*"
+    },
+    {
+      "source": "/api/auth/callback",
+      "destination": "https://novex-backend-production-69b2321d.up.railway.app//auth/vk/callback"
+    }
+  ]
+}
