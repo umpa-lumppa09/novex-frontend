@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 800" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="light">
+      <stop stop-color="#edf2ff" stop-opacity=".44"/>
+      <stop offset=".35" stop-color="#f5f7ff" stop-opacity=".25"/>
+      <stop offset=".75" stop-color="#e8efff" stop-opacity=".09"/>
+      <stop offset="1" stop-color="#e8efff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="reveal" gradientUnits="userSpaceOnUse" x1="-42" x2="0" y1="0" y2="0">
+      <stop stop-color="white"/>
+      <stop offset="1" stop-color="black"/>
+      <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="192 0" dur="1.15s" fill="freeze"/>
+    </linearGradient>
+    <mask id="reveal-area" maskUnits="userSpaceOnUse" x="0" y="0" width="150" height="800">
+      <rect width="150" height="800" fill="url(#reveal)"/>
+    </mask>
+    <filter id="soft" x="-30%" y="-100%" width="160%" height="300%">
+      <feGaussianBlur stdDeviation="6 9"/>
+    </filter>
+  </defs>
+  <g mask="url(#reveal-area)">
+    <g transform="translate(12 0)" fill="url(#light)" filter="url(#soft)">
+      <g>
+        <path d="M0-22 C38-18 50 8 104 22 Q128 27 118 35 C62 40 38 54 0 76Z"/>
+        <animateTransform attributeName="transform" type="scale" values=".38 1;1.12 1;.61 1;.38 1" keyTimes="0;.31;.68;1" dur="2.52s" repeatCount="indefinite"/>
+      </g>
+      <g>
+        <path d="M0 79 C46 81 75 120 122 129 Q145 137 126 146 C67 159 44 171 0 218Z"/>
+        <animateTransform attributeName="transform" type="scale" values=".46 1;1.02 1;.7 1;.46 1" keyTimes="0;.35;.72;1" begin="-.8s" dur="2.97s" repeatCount="indefinite"/>
+      </g>
+      <g>
+        <path d="M0 226 C39 228 71 269 115 266 Q138 265 123 277 C71 305 44 340 0 368Z"/>
+        <animateTransform attributeName="transform" type="scale" values=".33 1;1.14 1;.57 1;.33 1" keyTimes="0;.42;.73;1" begin="-.35s" dur="2.69s" repeatCount="indefinite"/>
+      </g>
+      <g>
+        <path d="M0 371 C54 376 66 418 124 426 Q148 429 133 440 C67 464 34 495 0 514Z"/>
+        <animateTransform attributeName="transform" type="scale" values=".45 1;1.02 1;.64 1;.45 1" keyTimes="0;.38;.72;1" begin="-1.6s" dur="3.14s" repeatCount="indefinite"/>
+      </g>
+      <g>
+        <path d="M0 520 C39 529 64 572 115 576 Q139 581 122 592 C64 612 49 642 0 686Z"/>
+        <animateTransform attributeName="transform" type="scale" values=".36 1;1.09 1;.53 1;.36 1" keyTimes="0;.33;.7;1" begin="-1.2s" dur="2.74s" repeatCount="indefinite"/>
+      </g>
+      <g>
+        <path d="M0 691 C46 708 63 746 119 758 Q143 766 127 772 C63 784 41 802 0 821Z"/>
+        <animateTransform attributeName="transform" type="scale" values=".42 1;1.05 1;.67 1;.42 1" keyTimes="0;.35;.74;1" begin="-.6s" dur="3.02s" repeatCount="indefinite"/>
+      </g>
+    </g>
+  </g>
+</svg>
