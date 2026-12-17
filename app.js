@@ -248,11 +248,25 @@ async function paymentRequest(path, body) {
   const activityInterval = 5000;
   let lastSent = 0;
   let pending = 0;
+  const emailSource = new URLSearchParams(location.search).get('email_source');
+  let emailVisitState = emailSource ? 'pending' : 'done';
   async function reportActivity() {
     lastSent = Date.now();
     await initialAccountBalance;
     if (document.hidden) return;
-    await paymentRequest('/presence',{}).catch(() => {});
+    const reportSource = emailVisitState === 'pending';
+    if (reportSource) emailVisitState = 'sending';
+    try {
+      await paymentRequest('/presence',reportSource ? {emailSource} : {});
+      if (reportSource) {
+        emailVisitState = 'done';
+        const url = new URL(location.href);
+        url.searchParams.delete('email_source');
+        history.replaceState(history.state,'',url);
+      }
+    } catch {
+      if (reportSource && emailVisitState !== 'done') emailVisitState = 'pending';
+    }
   }
   function markActivity() {
     if (document.hidden) return;
