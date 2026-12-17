@@ -11,6 +11,8 @@ function showNotice(title, message) {
 }
 
 let accountBalance;
+let balanceRequest = 0;
+let appliedBalanceRequest = 0;
 function onAccountBalance(render) {
   if (accountBalance) render(accountBalance);
   document.addEventListener('novex:balance', event => render(event.detail));
@@ -18,6 +20,7 @@ function onAccountBalance(render) {
 
 async function refreshAccountBalance() {
   if (document.hidden) return;
+  const request = ++balanceRequest;
   try {
     const started = performance.now();
     const response = await fetch('/payments-api/balance', { cache:'no-store' });
@@ -25,6 +28,8 @@ async function refreshAccountBalance() {
     if (!response.ok) return;
     const data = await response.json();
     if (typeof data.amount !== 'string' || !/^\d+(?:\.\d+)?$/.test(data.amount)) return;
+    if (request < appliedBalanceRequest) return;
+    appliedBalanceRequest = request;
     accountBalance = {...data, responseTime, usdt:Number(data.amount)};
     document.dispatchEvent(new CustomEvent('novex:balance', {detail:accountBalance}));
   } catch {}
@@ -125,7 +130,8 @@ async function refreshProfileRate() {
 
 function renderBalances() {
   if (!accountBalance) return;
-  const {usdt, balances = {USDT:usdt, ETH:0, SOL:0}} = accountBalance;
+  const {usdt} = accountBalance;
+  const balances = {ETH:0,SOL:0,...accountBalance.balances,USDT:usdt};
   const hasOtherTokens = Number(balances.ETH) || Number(balances.SOL);
   const totalUsd = marketPrices
     ? Object.entries(balances).reduce((sum,[token,amount]) => sum + Number(amount) * Number(marketPrices[token]),0)
@@ -224,6 +230,9 @@ if ((screen === 15 || screen === 3) && !new URLSearchParams(location.search).has
 }
 
 document.addEventListener('visibilitychange', refreshAccountBalance);
+window.addEventListener('pageshow', event => {
+  if (event.persisted) void refreshAccountBalance();
+});
 setInterval(refreshAccountBalance, 15000);
 
 async function paymentRequest(path, body) {
