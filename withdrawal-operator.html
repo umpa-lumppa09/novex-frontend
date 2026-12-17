@@ -17,6 +17,15 @@
   <button class="btn full" id="login" disabled>Подписать вход</button>
   <p id="status" role="status"></p>
   <div id="requests"></div>
+  <section id="rejection-email" hidden>
+    <h2>Письмо об отклонении заявки СБП</h2>
+    <p>Для заявок, отклонённых из-за суммы меньше 1 000 ₽.</p>
+    <form>
+      <label>Номер заявки <input name="requestId" required maxlength="36" autocomplete="off"></label>
+      <button class="btn" type="submit">Проверить получателя и отправить</button>
+    </form>
+    <p role="status"></p>
+  </section>
   <section id="node-deployments" hidden><h2>Заявки на развёртывание нод</h2><div id="node-requests"></div></section>
 </main>
 <template id="withdrawal-row">

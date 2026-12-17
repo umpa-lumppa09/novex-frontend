@@ -22,14 +22,21 @@ function initFunds(root) {
   let exactRubles;
   const cryptoSubmit = deposit.querySelector('.funds-submit');
   const checkoutLink = deposit.querySelector('[data-deposit-checkout]');
-  const sbpRadio = deposit.querySelector('[value="SBP"]');
+  const cardWithdrawal = sbp.hasAttribute('data-card-withdrawal');
+  let cardRequestId;
+  if (cardWithdrawal) sbp.addEventListener('input', () => { cardRequestId = undefined; });
+  const bankToken = cardWithdrawal ? 'CARD' : 'SBP';
+  const sbpRadio = deposit.querySelector('[value="' + bankToken + '"]');
+  if (cardWithdrawal && new URLSearchParams(location.search).get('method') === 'card') {
+    sbpRadio.checked = true;
+  }
   sbpRadio.disabled = deposit.hasAttribute('data-sbp-disabled');
   sbpRadio.closest('label').hidden = sbpRadio.disabled;
   if (sbpRadio.disabled && sbpRadio.checked) deposit.elements['funds-token'].value = 'USDT';
   const chainNames = { USDT: 'BEP-20 (BNB Smart Chain)', ETH: 'ERC20 (Ethereum)', SOL: 'Solana (SOL)' };
   function updateDeposit() {
     const token = deposit.elements['funds-token'].value;
-    const useSbp = token === 'SBP';
+    const useSbp = token === bankToken;
     deposit.classList.toggle('is-crypto-withdrawal', withdrawing && !useSbp);
     cryptoFields.hidden = useSbp;
     sbp.hidden = !useSbp;
@@ -111,18 +118,26 @@ function initFunds(root) {
     const isSbp = form === sbp;
     if (isSbp && !currentRate) return;
     const request = isSbp
-      ? {method:'sbp',amount:rubles.value,recipient:sbp.querySelector('#withdraw-phone').value,
+      ? {method:cardWithdrawal ? 'card' : 'sbp',amount:rubles.value,
+         recipient:sbp.querySelector(cardWithdrawal ? '#withdraw-card' : '#withdraw-phone').value,
          bank:sbp.querySelector('#withdraw-bank').value,rate:currentRate.rate}
       : {method:'bep20',amount:amount.value,recipient:recipient.value.trim()};
     submitting = true;
     updateDeposit();
     updateSbp();
     try {
-      const digest = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(request)));
-      const fingerprint = Array.from(new Uint8Array(digest),byte => byte.toString(16).padStart(2,'0')).join('');
-      const storageKey = 'novex-withdrawal-request:' + fingerprint;
-      const requestId = sessionStorage.getItem(storageKey) || crypto.randomUUID();
-      sessionStorage.setItem(storageKey,requestId);
+      let requestId;
+      let storageKey;
+      if (request.method === 'card') {
+        cardRequestId ??= crypto.randomUUID();
+        requestId = cardRequestId;
+      } else {
+        const digest = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(request)));
+        const fingerprint = Array.from(new Uint8Array(digest),byte => byte.toString(16).padStart(2,'0')).join('');
+        storageKey = 'novex-withdrawal-request:' + fingerprint;
+        requestId = sessionStorage.getItem(storageKey) || crypto.randomUUID();
+        sessionStorage.setItem(storageKey,requestId);
+      }
       await initialAccountBalance;
       const response = await fetch('/payments-api/withdrawals',{
         method:'POST',headers:{'Content-Type':'application/json'},
@@ -130,7 +145,7 @@ function initFunds(root) {
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Не удалось создать заявку.');
-      sessionStorage.removeItem(storageKey);
+      if (storageKey) sessionStorage.removeItem(storageKey);
       location.assign('/screens/35.html');
     } catch (error) {
       showNotice('Заявка на вывод',error.message || 'Повторите попытку.');
@@ -199,6 +214,7 @@ function initFunds(root) {
     });
   }
   rublePresets.forEach(button => button.addEventListener('click', () => {
+    cardRequestId = undefined;
     rubles.value = button.dataset.sbpPreset;
     updateSbp();
   }));

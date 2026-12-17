@@ -61,14 +61,65 @@ async function loadNodeDeployments() {
   if (!requests.length) panel.textContent = 'Заявок в обработке нет.';
 }
 
+const emailPanel = document.querySelector('#rejection-email');
+if (emailPanel) emailPanel.querySelector('form').addEventListener('submit',async event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const submit = form.querySelector('button');
+  const feedback = emailPanel.querySelector('[role="status"]');
+  const id = form.elements.requestId.value.trim();
+  submit.disabled = true;
+  feedback.textContent = '';
+  try {
+    const endpoint = '/withdrawal-operator/rejection-email';
+    const target = await request(endpoint,{id});
+    if (target.sent) {
+      feedback.textContent = 'Письмо по этой заявке уже отправлено.';
+      return;
+    }
+    const confirmation = 'Отправить письмо об отклонении заявки СБП на '+target.amount+
+      ' пользователю '+target.nickname+' ('+target.email+')?';
+    if (!window.confirm(confirmation)) return;
+    const result = await request(endpoint,{id,email:target.email});
+    feedback.textContent = result.alreadySent ? 'Письмо по этой заявке уже отправлено.' :
+      'Resend принял письмо к отправке.';
+  } catch (error) {
+    feedback.textContent = error.message;
+  } finally {
+    submit.disabled = false;
+  }
+});
+
 async function load() {
   const {requests} = await request('/withdrawal-operator/requests');
+  if (emailPanel) emailPanel.hidden = false;
   await loadNodeDeployments();
   list.replaceChildren();
   for (const entry of requests) {
     const row = template.content.cloneNode(true);
-    row.querySelector('h2').textContent = entry.method === 'sbp' ? entry.payout + ' ₽ · СБП' : entry.payout + ' USDT · BEP-20';
+    row.querySelector('h2').textContent = entry.method === 'card' ? entry.payout + ' ₽ · Банковская карта' : entry.method === 'sbp' ? entry.payout + ' ₽ · СБП' : entry.payout + ' USDT · BEP-20';
     row.querySelector('[data-recipient]').textContent = entry.recipient;
+    if (entry.method === 'card') {
+      const recipient = row.querySelector('[data-recipient]');
+      const reveal = document.createElement('button');
+      reveal.type = 'button';
+      reveal.textContent = 'Показать номер карты';
+      recipient.after(reveal);
+      reveal.addEventListener('click',async () => {
+        if (recipient.textContent !== entry.recipient) {
+          recipient.textContent = entry.recipient;
+          reveal.textContent = 'Показать номер карты';
+          return;
+        }
+        reveal.disabled = true;
+        try {
+          const details = await request('/withdrawal-operator/card',{id:entry.id});
+          recipient.textContent = details.recipient;
+          reveal.textContent = 'Скрыть номер карты';
+        } catch (error) { status.textContent = error.message; }
+        finally { reveal.disabled = false; }
+      });
+    }
     row.querySelector('[data-bank]').textContent = entry.bank ?? '';
     row.querySelector('[data-details]').textContent = entry.id + ' · ' + entry.amount + ' USDT · ' + new Date(entry.createdAt).toLocaleString('ru-RU');
     const form = row.querySelector('form');
